@@ -1,0 +1,16 @@
+/* บอทวัดสมดุล: วาง engine.js ก่อน แล้วเรียก dormBot(จำนวนวันในเกม, 'good' | 'lazy' | 'random') */
+(typeof window==='undefined'?globalThis:window).dormBot=(days,style='good')=>{const s=D.fresh(),h={},log=[],g=style==='good',lz=style==='lazy',gap=lz?6:1;let low=1e9,ev=0,neg=0,left=0,prev=0;
+for(let q=0;q<days*24/gap;q++){D.step(s,gap);low=Math.min(low,s.cash);if(!isFinite(s.cash)||s.cash<0)throw Error('cash '+s.cash);
+ s.rooms.forEach((r,i)=>{if(r.late)D.chase(s,i,g&&D.R()<.3);if(r.own&&!r.wait)D.collect(s,i);if(r.k&&!lz)D.repair(s,i);if(r.t&&g&&D.R()<.3)D.talk(s,i)});
+ for(const k in D.SH)D.shopGet(s,k);
+ if(s.ev){ev++;if(D.EV[s.ev.k].k==='b')neg++;const n=D.EV[s.ev.k].o.length;let j=g?0:D.rnd(0,n-1),z=0;while(!D.evDo(s,j)&&z++<9)j=(j+1)%n;if(s.ev)throw Error('stuck '+s.ev.k)}
+ for(const a of[...s.app])D.accept(s,a.id);
+ if(D.levelUp(s))h['lv'+s.lv]=D.day(s);
+ if(lz&&D.R()<.6)continue;
+ for(let z=0;z<4;z++){const c=[];const full=D.occ(s)>=D.built(s)-1;
+  s.rooms.forEach((r,i)=>{if(!r.b&&Math.floor(i/10)<D.floors(s)&&full)c.push([D.roomCost(s,i),()=>D.buyRoom(s,i)]);const n=D.Q[r.q+1];if(r.b&&n&&s.lv>=n.lv)c.push([n.cost*1.1,()=>D.buyQ(s,i)]);if(r.t&&!r.y&&s.lv>1)c.push([D.STY[D.CH[r.t.k].like[0]].c*1.8,()=>D.buySty(s,i,D.CH[r.t.k].like[0])])});
+  for(const k in D.UP)if(s.up[k]<D.upMax(s,k)&&s.lv>=(D.UP[k].lv||1))c.push([D.price(D.UP[k].c,s.up[k])*(k==='lift'?.3:1),()=>D.buyUp(s,k)]);
+  for(const k in D.SH)if(s.lv>=(D.SH[k].lv||1)&&s.sh[k].l<(s.lv<2?2:5))c.push([D.price(D.SH[k].c,s.sh[k].l)*.7,()=>D.buySh(s,k)]);
+  if(!c.length)break;const x=style==='random'?D.pick(c):c.sort((a,b)=>a[0]-b[0])[0];if(!x[1]())break}
+ if(q%Math.round(24/gap*5)===0)log.push([D.day(s),Math.round(D.est(s)/1000)+'k',D.occ(s)+'/'+D.built(s),D.hap(s)+'%',Math.round(s.rep)].join(' '))}
+return{style,h,low:Math.round(low),ev,neg,cash:Math.round(s.cash),col:Object.keys(s.col).length,log}};
