@@ -209,7 +209,7 @@ const night=(s,d0)=>{/* ทุกเที่ยงคืน: ผลความ
  else{q=pick(tk.length?tk:Object.keys(TO));by=one();x=TO[q].t;s.tq.unshift(q)}
  s.tq.length=Math.min(s.tq.length,13);put(by,x);s.ch={d:d0,m,q,rk:k,by:who(by),v,r:-1,me:'',x:'',sn:0};s.dl=[]};
 /* เรียกทุกก้าวเวลา */
-const tick=s=>{if(s.bl&&s.t>=s.bl.u){const k=s.bl.k;s.bl=null;s.pj[k]++;D.rep(s,repN(s,8*s.pj[k]));D.all(s,6);D.doing(s,'pj');log(s,'pj',PJ[k].n);D.note(s,PJ[k].n+' ขั้น '+s.pj[k]+' เปิดแล้ว ทั้งซอยมามุงดู')}
+const tick=s=>{if(s.bl&&s.t>=s.bl.u){const k=s.bl.k;s.bl=null;s.pj[k]++;if(s.pj[k]===1)D.X.got(s,k);D.rep(s,repN(s,8*s.pj[k]));D.all(s,6);D.doing(s,'pj');log(s,'pj',PJ[k].n);D.note(s,PJ[k].n+' ขั้น '+s.pj[k]+' เปิดแล้ว ทั้งซอยมามุงดู')}
  if(s.rl.some(q=>q.u&&s.t>=q.u)){s.rl.filter(q=>q.u&&s.t>=q.u).forEach(q=>D.say(s,'ครบช่วงทดลองกฎ "'+RU[q.k].n+'" แล้ว กฎหมดอายุ'));s.rl=s.rl.filter(q=>!q.u||s.t<q.u)}
  if(s.ar){if(D.at(s,s.ar.id)<0)s.ar=null;else if(s.t>=s.ar.u&&!arcT(s).fin)arcMiss(s)}else if(s.t>=s.nar){s.nar=s.t+D.rnd(8,13);arcNew(s)}};
 const shift=(b,d)=>{for(const k of['bl','ar'])if(b[k])b[k].u+=d;b.nar+=d;b.rl.forEach(q=>{if(q.u)q.u+=d})};
