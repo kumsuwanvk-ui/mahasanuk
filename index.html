@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>หอพักมหาสนุก</title>
-<meta name="claude:search" content="เกมบริหารหอพักไทยบนเว็บ แนว idle tycoon ผสมจำลองชีวิต ตึกผ่าหน้าตรงเห็นข้างในทุกห้อง 30 ห้อง ร้านค้าอยู่ชั้นล่าง แตะเก็บค่าเช่า รับผู้เช่า 10 แบบ แต่งห้อง อัปเกรดตึก จัดการเหตุการณ์ป่วน ไหว้ศาลพระภูมิ ลุ้นหวย มีภารกิจรายวันและรายได้ตอนไม่อยู่ Thai dorm life tycoon game.">
+<meta name="claude:search" content="เกมบริหารหอพักไทยบนเว็บ แนว idle tycoon ผสมจำลองชีวิต ตึกผ่าหน้าตรงเห็นข้างในทุกห้อง 30 ห้อง ร้านค้าอยู่ชั้นล่าง แตะเก็บค่าเช่า รับผู้เช่า 10 แบบ แต่งห้อง อัปเกรดตึก จัดการเหตุการณ์ป่วน ไหว้ศาลพระภูมิ ลุ้นหวย เป็นแม่สื่อให้ผู้เช่า เปิดสาขาเชียงใหม่ ขอนแก่น ภูเก็ต มีภารกิจรายวันและรายได้ตอนไม่อยู่ Thai dorm life tycoon game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap">
 <style>
@@ -62,12 +62,13 @@ section{margin-bottom:26px}section>h3{margin:18px 0 8px}
 #dlg h2{font-size:26px}
 #toast{position:fixed;left:50%;top:88px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:11px 18px;z-index:12;max-width:min(520px,calc(100% - 32px));transition:opacity .25s;opacity:0;pointer-events:none}#toast.s{opacity:1}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.wk span{background:var(--tint);border-radius:8px;text-align:center;padding:6px 1px;font-size:13px;line-height:1.3}.wk .d{background:#bfe6d0}.wk .t{background:var(--yel);font-weight:700}
+#dlg textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px;font:14px/1.4 monospace;word-break:break-all;resize:vertical;margin-top:8px}
 #num{width:96px;min-height:48px;border:2px solid var(--line);border-radius:10px;text-align:center;font:600 24px Mitr}
 @keyframes bob{50%{transform:translateY(-3px)}}@keyframes pop{50%{transform:scale(1.12)}}@keyframes up{to{transform:translateY(-60px);opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes fan{50%{transform:scaleX(.35)}}@keyframes flap{50%{transform:skewX(7deg)}}@keyframes lamp{50%{opacity:.35}}
 @keyframes moto{from{transform:translateX(-900px)}to{transform:translateX(900px)}}
 @keyframes tuk{from{transform:translateX(-1300px)}to{transform:translateX(1100px)}}
-@keyframes walk{0%,12%{transform:translateX(-16px)}45%,60%{transform:translateX(17px)}100%{transform:translateX(-16px)}}@keyframes pound{50%{transform:translateY(7px)}}@keyframes lift{0%,10%{transform:none}45%,60%{transform:translateY(var(--up))}95%,100%{transform:none}}@keyframes air{50%{opacity:.1;transform:translateY(4px)}}
-.walk{animation:walk 9s ease-in-out infinite}.w1{animation-duration:11s;animation-delay:-3s}.w2{animation-duration:8s;animation-delay:-5s}.w3{animation-duration:12s;animation-delay:-7s}.w4{animation-duration:10s;animation-delay:-2s}.pound{animation:pound .7s ease-in infinite}.lift{animation:lift 18s ease-in-out infinite}.air{animation:air 1.800s infinite}
+@keyframes walk{0%,12%{transform:translateX(-16px)}45%,60%{transform:translateX(17px)}100%{transform:translateX(-16px)}}@keyframes jab{30%{transform:translateX(7px) rotate(5deg)}60%{transform:translateX(-5px) rotate(-4deg)}}@keyframes pound{50%{transform:translateY(7px)}}@keyframes lift{0%,10%{transform:none}45%,60%{transform:translateY(var(--up))}95%,100%{transform:none}}@keyframes air{50%{opacity:.1;transform:translateY(4px)}}
+.walk{animation:walk 9s ease-in-out infinite}.w1{animation-duration:11s;animation-delay:-3s}.w2{animation-duration:8s;animation-delay:-5s}.w3{animation-duration:12s;animation-delay:-7s}.w4{animation-duration:10s;animation-delay:-2s}.jab{animation:jab .7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.pound{animation:pound .7s ease-in infinite}.lift{animation:lift 18s ease-in-out infinite}.air{animation:air 1.800s infinite}
 .bob{animation:bob 2.200s ease-in-out infinite}.b1{animation-delay:-.6s}.b2{animation-delay:-1.100s}.b3{animation-delay:-1.700s}
 .pop{animation:pop 1.100s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.fly{animation:up 1.100s ease-out forwards;pointer-events:none}
 .spin{animation:spin 3s linear infinite;transform-box:fill-box;transform-origin:center}.fan{animation:fan .5s linear infinite;transform-box:fill-box;transform-origin:center}.flap{animation:flap 2.600s ease-in-out infinite}.lamp{animation:lamp 1.600s infinite}.l1{animation-delay:-.5s}.l2{animation-delay:-1s}
