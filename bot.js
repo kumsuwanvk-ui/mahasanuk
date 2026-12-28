@@ -1,8 +1,8 @@
 /* บอทวัดสมดุล: วาง engine.js ก่อน แล้วเรียก dormBot(จำนวนวันในเกม, 'good' | 'lazy' | 'random') */
 (typeof window==='undefined'?globalThis:window).dormBot=(days,style='good')=>{const s=D.fresh(),h={},log=[],g=style==='good',lz=style==='lazy',gap=lz?6:1;let low=1e9,ev=0,neg=0,left=0,prev=0;
 for(let q=0;q<days*24/gap;q++){D.step(s,gap);low=Math.min(low,s.cash);if(!isFinite(s.cash)||s.cash<0)throw Error('cash '+s.cash);
- s.rooms.forEach((r,i)=>{if(r.late)D.chase(s,i,g&&D.R()<.3);if(r.own&&!r.wait)D.collect(s,i);if(r.k&&!lz)D.repair(s,i);if(r.t&&g&&D.R()<.3)D.talk(s,i)});
- for(const k in D.SH)D.shopGet(s,k);
+ s.rooms.forEach((r,i)=>{if(r.late)D.chase(s,i,g&&D.R()<.3);if(!lz&&r.own&&!r.wait)D.collect(s,i);if(r.k&&!lz)D.repair(s,i);if(r.t&&g&&D.R()<.3)D.talk(s,i)});
+ if(!lz)for(const k in D.SH)D.shopGet(s,k);
  if(s.ev){ev++;if(D.EV[s.ev.k].k==='b')neg++;const n=D.EV[s.ev.k].o.length;let j=g?0:D.rnd(0,n-1),z=0;while(!D.evDo(s,j)&&z++<9)j=(j+1)%n;if(s.ev)throw Error('stuck '+s.ev.k)}
  if(s.scn){D.scDo(s,D.rnd(0,1))||D.scDo(s,1)}
  if(D.nextCt(s)&&D.openCt(s)){h['ct'+s.ct]=D.day(s)}
