@@ -1,5 +1,5 @@
 /* หอพักมหาสนุก: กติกาเงิน เวลา และผู้เช่าทั้งหมดอยู่ไฟล์นี้ ไม่แตะหน้าจอเลย
-   1 นาทีจริง = 1 ชั่วโมงในเกม, เที่ยงคืนเก็บเงินทุกห้องทุกร้านเอง */
+   ความเร็วเวลาอยู่ใน ui.js (rate), เที่ยงคืนเก็บเงินทุกห้องทุกร้านเอง */
 (root=>{
 const R=Math.random,pick=a=>a[Math.floor(R()*a.length)],rnd=(a,b)=>a+Math.floor(R()*(b-a+1)),cl=(x,a=0,b=100)=>Math.min(b,Math.max(a,x));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
