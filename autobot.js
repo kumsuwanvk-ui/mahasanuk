@@ -5,7 +5,7 @@ const STY=[['good','เล่นเก่ง'],['easy','เล่นสบาย
 /* ปุ่มที่บอทห้ามกด: ล้างเซฟ รหัสเซฟ และการตั้งค่า */
 const NO=new Set('reset reset1 code copy imp imp1 menu mute auto sp botm botgo'.split(' '));
 /* ปุ่มที่กดแล้วหน้าจออาจเหมือนเดิมได้ตามปกติ */
-const QUIET=new Set('tab room back close zoom pet rent stall talk prj'.split(' '));
+const QUIET=new Set('tab room back close zoom pet rent stall talk prj web'.split(' '));
 let B=null,box=null,timer=0;
 const S=()=>G.S,day=()=>D.day(S()),clock=()=>`วันที่ ${day()} เวลา ${String(Math.floor(S().t%24)).padStart(2,'0')}:00`;
 const issue=(k,x)=>{const o=B.bad[k];if(o){o.n++;return}B.bad[k]={x,n:1,at:clock(),lv:S().lv,ct:S().ct,by:B.last};if(B.halt)stop('หยุดเพราะเจอปัญหา')};
@@ -42,7 +42,7 @@ const buys=s=>{const c=[],full=D.occ(s)+X.fsN(s)>=D.built(s)-1,add=(w,p,go,a,g,n
  for(const k in X.FS){const i=X.find(s,k),n=X.FS[k].n;if(i>=0){const p=X.fsCost(s,k,s.rooms[i].sh.l);if(s.rooms[i].sh.l<X.fsMax(s))add(p*.7,p,()=>tab('shop'),'fsup',i,n)}else if(e>=0&&s.lv>=X.FS[k].lv){const p=X.fsCost(s,k);add(p*.8,p,()=>tab('shop'),'fs',k,n)}}
  s.rooms.forEach((r,i)=>{const n='ห้อง '+D.num(i);if(!r.b){if(Math.floor(i/10)<D.floors(s)&&full){const p=D.roomCost(s,i);add(p,p,()=>room(i),'build',i,n)}return}if(r.sh)return;const q=D.Q[r.q+1];if(q&&s.lv>=q.lv){const p=D.qc(s,r.q+1);add(p*1.1,p,()=>room(i),'q',i,n)}if(r.t&&!r.y&&s.lv>1){const k=D.CH[r.t.k].like[0],p=D.yc(s,k);add(p*1.8,p,()=>room(i),'sty',i+'.'+k,n)}});
  for(const k in D.UP)if(s.up[k]<D.upMax(s,k)&&s.lv>=(D.UP[k].lv||1)){const p=D.price(D.UP[k].c*D.mul(s),s.up[k]);add(p*(k==='lift'?.3:1),p,()=>tab(k==='maid'||k==='guard'?'hr':'dorm'),'up',k,D.UP[k].n)}
- for(const k in D.SH)if(s.lv>=(D.SH[k].lv||1)&&s.sh[k].l<(s.lv<2?2:5)){const p=D.price(D.SH[k].c*D.mul(s),s.sh[k].l);add(p*.7,p,()=>tab('shop'),'sh',k,D.SH[k].n)}
+ for(const k in D.SH)if(s.lv>=(D.SH[k].lv||1)&&s.sh[k].l<X.shMax(s)){const p=D.price(D.SH[k].c*D.mul(s),s.sh[k].l);add(p*.7,p,()=>tab('shop'),'sh',k,D.SH[k].n)}
  return c.filter(b=>!B.ban[b.a+b.g]).sort((a,b)=>a.w-b.w)[0]};
 const scan=function*(k,acts,p=1){if(!acts.some(a=>D.R()<p))return;tab(k);yield;for(const a of acts){let z=0;while(z++<3){const l=btns(a,null,$('#panel'));if(!l.length||D.R()>p)break;const e=D.pick(l);press(e);yield}}};
 const round=function*(){const s=S,ez=B.sty==='easy';
@@ -55,6 +55,7 @@ const round=function*(){const s=S,ez=B.sty==='easy';
  const c=s().cash;yield*scan('hr',['hr',...(s().lv>2&&c>2e5&&!s().mgr?['mgr']:[]),...(D.R()<.3?['train']:[])],.6);
  yield*scan('shop',['pj','fur'],.35);yield*scan('mis',['mis','wmis',...(s().big?[]:['big'])],.5);
  if(D.R()<.12){tab('dorm');yield;hit(D.pick(['shrine','lot']),null,$('#panel'));yield}
+ if(D.R()<.04)hit('web',null,$('#zoom'));yield;
  if(D.nextCt(s())&&s().lv>3&&s().cash>=D.CT[D.nextCt(s())].c){tab('dorm');yield;hit('city',null,$('#panel'));yield}
  if(D.R()<.1){tab(D.pick(['col','rank']));yield}};
 const wild=function*(){for(let z=0;z<14;z++){const l=all('[data-act]').filter(e=>!e.disabled&&!NO.has(e.dataset.act)&&!e.closest('#ov'));const a=D.pick([...new Set(l.map(e=>e.dataset.act))]);press(D.pick(l.filter(e=>e.dataset.act===a)));yield}};

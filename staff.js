@@ -34,11 +34,11 @@ const NM=[['พี่ต้อม','short','#2b2020','#d99a6c',0],['น้าโ
 ['คุณแอน','bob','#4a2b20','#f7d3b5',1],['พี่นุช','bun','#2a1c1c','#f4cba8',1],['น้องฝน','long','#3b1b3f','#fbdcc4',1],['ป้าสมศรี','bun','#cfcac2','#d99a6c',1],['พี่จุ๋ม','big','#3b1b3f','#e8b48a',1],['น้องแก้ว','bob','#1e1a1a','#e8b48a',1],['พี่ตุ๊กตา','long','#8a4a2b','#f2c39b',1],['เจ๊หมวย','big','#22201f','#f6d2b3',1],['น้องมะลิ','bun','#6b3a1d','#c98a5b',1],['คุณหญิง','bob','#8a4a2b','#efbd94',1]];
 const KJ=Object.keys(JB),KT=Object.keys(TR),own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k),I=(x,a,b,f=a)=>typeof x==='number'&&isFinite(x)?Math.min(b,Math.max(a,Math.floor(x))):f;
 const rnd=x=>{x=Math.imul(x^x>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return(x^x>>>16)>>>0};
-const slot=s=>[2,5,8,11][s.lv-1],cntH=s=>KJ.filter(k=>s.hr[k]).length,hired=s=>KJ.filter(k=>s.hr[k]);
+const slot=s=>[2,5,8,11,12,13,13,13][s.lv-1],cntH=s=>KJ.filter(k=>s.hr[k]).length,hired=s=>KJ.filter(k=>s.hr[k]);
 const napping=(s,k)=>!!s.hr[k]&&s.hr[k].z===D.day(s);
 /* ฝีมือ: 0 = ไม่มีคนหรือกำลังงีบ */
 const pw=(s,k)=>{const h=s.hr[k];return!h||napping(s,k)?0:TR[h.q].m*(1+.1*(h.l-1))};
-const wage=(s,k,h)=>Math.round(JB[k].w*TR[h.q].w*(1+.12*(h.l-1))*[.8,1.3,2.6,5][s.lv-1]*D.mul(s)/10)*10;
+const wage=(s,k,h)=>Math.round(JB[k].w*TR[h.q].w*(1+.12*(h.l-1))*[.8,1.3,2.6,5,7,9,12,15][s.lv-1]*D.mul(s)/10)*10;
 const hw=s=>hired(s).reduce((n,k)=>n+wage(s,k,s.hr[k]),0),fee=(s,k,h)=>wage(s,k,h)*2;
 /* ผู้สมัคร 3 คนต่อตำแหน่ง เปลี่ยนใหม่ทุกวัน ไม่ซ้ำชื่อกับคนที่จ้างแล้ว */
 const cand=(s,k)=>{const used=hired(s).map(j=>s.hr[j].n),qs=[],l=[];let x=rnd(D.day(s)*7919+KJ.indexOf(k)*104729+s.ct*1299709+s.uid0*31+1);while(l.length<3){x=rnd(x+0x9e3779b9);let n=x%NM.length;while(used.includes(n))n=(n+1)%NM.length;used.push(n);x=rnd(x+77);let q=x%KT.length;while(qs.includes(q))q=(q+1)%KT.length;qs.push(q);l.push({n,q:KT[q],l:KT[q]==='old'?3:1,x:0,z:-1,tr:-1})}return l};
@@ -49,7 +49,7 @@ const grow=(s,k,n)=>{const h=s.hr[k];if(h.l>4)return 0;h.x+=n;let up=0;while(h.l
 const train=(s,k)=>{const h=s.hr[k];if(!h||h.l>4||h.tr===D.day(s)||!D.pay(s,trC(s,k)))return 0;h.tr=D.day(s);grow(s,k,3);return 1};
 /* บัญชีแนะนำของที่คืนทุนเร็วที่สุด */
 const tip=s=>{const l=[],add=(y,k,n,c,g)=>{if(g>0&&c>0)l.push({y,k,n,c,g,d:c/g})};
- for(const k in D.SH){const h=s.sh[k];if(s.lv>=(D.SH[k].lv||1)&&h.l<(s.lv<2?2:5)){const a=D.shopG(s,k);h.l++;const b=D.shopG(s,k);h.l--;add('sh',k,D.SH[k].n+' ขั้น '+(h.l+1),D.price(D.SH[k].c*D.mul(s),h.l),(b-(h.l?a:0))*8)}}
+ for(const k in D.SH){const h=s.sh[k];if(s.lv>=(D.SH[k].lv||1)&&h.l<M.fsMax(s)){const a=D.shopG(s,k);h.l++;const b=D.shopG(s,k);h.l--;add('sh',k,D.SH[k].n+' ขั้น '+(h.l+1),D.price(D.SH[k].c*D.mul(s),h.l),(b-(h.l?a:0))*8)}}
  for(const k in M.FS){const i=M.find(s,k),h=i<0?0:s.rooms[i].sh.l;if(s.lv>=M.FS[k].lv&&h<M.fsMax(s)&&(h||s.rooms.some(r=>r.b&&!r.t&&!r.sh)))add('fs',k,M.FS[k].n+' ขั้น '+(h+1),M.fsCost(s,k,h),M.fsG(s,k,h+1)-(h?M.fsG(s,k,h):0))}
  for(const k in M.PJ){if(!s.bl&&s.pj[k]<3&&s.lv>=M.pjLv(s,k)){const a=M.pjInc(s,k),c=M.pjCost(s,k);s.pj[k]++;const b=M.pjInc(s,k);s.pj[k]--;add('pj',k,M.PJ[k].n+' ขั้น '+(s.pj[k]+1),c,b-a)}}
  return l.sort((a,b)=>a.d-b.d)[0]||null};
@@ -61,7 +61,7 @@ const hour=s=>{const c=pw(s,'clerk')*.3,t=pw(s,'tech')*.3;
 const some=(s,n,f)=>{const l=D.T(s).slice();while(n-->0&&l.length)f(l.splice(Math.floor(D.R()*l.length),1)[0].t)};
 const nightly=s=>{const d=D.day(s),R=D.R,close=t=>{t.rel=Math.min(10,t.rel+1);t.h=D.cl(t.h+6)};let p;
  if((p=pw(s,'acct'))&&s.sum){const x=Math.round((s.sum.r+s.sum.s)*.02*p/10)*10;if(x){D.earn(s,x);D.say(s,'ฝ่ายบัญชีขอคืนภาษีได้ '+D.fmt(x)+' บาท')}}
- if(p=pw(s,'pr'))D.rep(s,[0,3,6,14,30][s.lv]*p);
+ if(p=pw(s,'pr'))D.rep(s,[0,3,6,14,30,36,42,48,55][s.lv]*p);
  if(p=pw(s,'fun'))some(s,Math.round(4*p),close);
  if((p=pw(s,'spy'))&&R()<.55*p){const l=D.T(s).filter(r=>r.t.sec&&!r.t.sr&&r.t.cl<3);if(l.length){const r=l.sort((a,b)=>b.t.cl-a.t.cl)[0],n=D.nm(r.t),x=M.clue(s,r.t);if(x)D.note(s,'นักสืบรายงานเรื่อง '+n+' ได้เบาะแส '+r.t.cl+'/3')}}
  if((p=pw(s,'seer'))&&R()<.5*p){const z=D.rnd(0,3);if(!z&&s.hint==null){s.hint=s.lot.w%10;D.note(s,'หมอดูฝันเห็นเลขท้ายหวยซอย น่าจะเป็น '+s.hint)}else if(z===1){s.gem++;D.say(s,'หมอดูให้ขุดใต้กระถาง เจอเพชร 1 เม็ด')}else if(z===2){const x=Math.round(D.unit(s)*3/50)*50;D.earn(s,x);D.say(s,'หมอดูว่าวันนี้มีลาภ แล้วก็มีจริง ได้ '+D.fmt(x)+' บาท')}else{D.all(s,3);D.say(s,'หมอดูทำนายดีให้ทุกห้อง สุขทั้งหอ +3')}}
