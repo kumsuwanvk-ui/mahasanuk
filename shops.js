@@ -37,7 +37,7 @@ const extra=(s,i)=>{const r=s.rooms[i];if(!r||r.sh)return-1;if(!r.b)return Math.
 const got=(s,k)=>{const l=D.T(s).filter(r=>FAN[k].includes(r.t.k));l.forEach(r=>{r.t.h=D.cl(r.t.h+10);r.t.rel=Math.min(10,r.t.rel+1)});if(l.length)D.note(s,l.length+' คนที่อยากได้'+nameOf(k)+'ดีใจมาก สุข +10 สนิท +1')};
 const fsOpen=(s,k,i)=>{if(!FS[k]||s.lv<FS[k].lv||find(s,k)>=0)return 0;const e=extra(s,i);if(e<0||!D.pay(s,fsCost(s,k)+e))return 0;const r=s.rooms[i];if(r.t){D.leave(s,i,'รับเงินชดเชยแล้วย้ายออก ให้ร้านใหม่มาแทน');D.all(s,-3)}r.b=1;r.own=0;r.late=0;r.wait=0;r.k=0;r.sh={k,l:1};D.doing(s,'up');D.say(s,FS[k].n+' เปิดที่ห้อง '+D.num(i)+' แล้ว');got(s,k);return 1};
 const fsUp=(s,i)=>{const h=s.rooms[i]&&s.rooms[i].sh;if(!h||h.l>=fsMax(s)||!D.pay(s,fsCost(s,h.k,h.l)))return 0;h.l++;D.doing(s,'up');return 1};
-const back=(s,i)=>{const h=s.rooms[i].sh;let n=0;for(let l=0;l<h.l;l++)n+=fsCost(s,h.k,l);return Math.round(n*.4/50)*50};
+const back=(s,i)=>{const h=s.rooms[i].sh;let n=0;for(let l=0;l<h.l;l++)n+=fsCost(s,h.k,l);return Math.round(n*.4/10)*10};
 const fsClose=(s,i)=>{const h=s.rooms[i]&&s.rooms[i].sh;if(!h)return 0;const x=back(s,i);s.cash+=x;s.rooms[i].sh=null;D.say(s,FS[h.k].n+' ปิดแล้ว ห้อง '+D.num(i)+' กลับมาให้เช่า');return x};
 /* ---------- ความต้องการของชาวหอ ---------- */
 const nameOf=k=>(FS[k]||D.SH[k]||M.PJ[k]).n;

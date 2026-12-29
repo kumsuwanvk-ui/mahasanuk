@@ -161,10 +161,10 @@ const tone=(t,x)=>{const w=SELF[t.k];if(w&&t.n>=10&&OLD[t.k][gen(t)]!==w)x=x.spl
 /* ---------- ความสามารถแบบข้อมูล ---------- */
 const FN={C:'ความสะอาด',S:'ความปลอดภัย',F:'สิ่งอำนวยความสะดวก',W:'Wi-Fi'};
 const CAP=3,LIM={C:12,S:12,F:10,W:12,rp:30,sh:.25,ut:.25,ap:.3,hp:4};
-const fxT=f=>Object.keys(f).map(k=>{const v=f[k],p=x=>Math.round(x*100)+'%';return FN[k]?FN[k]+' +'+v:k==='rp'?'ชื่อเสียง +'+v+' ต่อวัน':k==='sh'?'รายได้ร้านทุกร้าน +'+p(v):k==='ut'?'ค่าน้ำไฟ −'+p(v):k==='ap'?'คนมาขอเช่าบ่อยขึ้น '+p(v):k==='nb'?'ห้องติดกันสุข +'+v:k==='hp'?'ทั้งหอสุข +'+v:k==='pay'?'จ่ายค่าเช่าเพิ่ม '+p(v[2])+' ถ้า'+FN[v[0]]+'ถึง '+v[1]:''}).filter(Boolean).join(' ');
+const fxT=f=>Object.keys(f).map(k=>{const v=f[k],p=x=>Math.round(x*100)+'%';return FN[k]?FN[k]+' +'+v:k==='rp'?'ชื่อเสียง +'+v+' ต่อสัปดาห์':k==='sh'?'รายได้ร้านทุกร้าน +'+p(v):k==='ut'?'ค่าน้ำไฟ −'+p(v):k==='ap'?'คนมาขอเช่าบ่อยขึ้น '+p(v):k==='nb'?'ห้องติดกันสุข +'+v:k==='hp'?'ทั้งหอสุข +'+v:k==='pay'?'จ่ายค่าเช่าเพิ่ม '+p(v[2])+' ถ้า'+FN[v[0]]+'ถึง '+v[1]:''}).filter(Boolean).join(' ');
 for(const k in PP){const c=PP[k];c.new=1;c.fxt=fxT(c.fx)}
 /* รวมผลของผู้เช่าที่อยู่ตอนนี้ อาชีพเดียวกันนับไม่เกิน 3 คน และแต่ละผลมีเพดาน */
-const sum=(s,j)=>{const m={};let v=0;for(const r of s.rooms)if(r.t){const c=PP[r.t.k];if(!c||!c.fx[j])continue;m[r.t.k]=(m[r.t.k]||0)+1;if(m[r.t.k]<=CAP)v+=c.fx[j]}return Math.min(LIM[j],v)};
+const sum=(s,j)=>{const m={};let v=0;for(const r of s.rooms)if(r.t)for(const t of r.t.sp?[r.t,r.t.sp]:[r.t]){const c=PP[t.k];if(!c||!c.fx[j])continue;m[t.k]=(m[t.k]||0)+1;if(m[t.k]<=CAP)v+=c.fx[j]}return Math.min(LIM[j],v)};
 /* ก๊วน: คนสายเดียวกันอยู่ครบ 4 หรือ 7 คน คนในก๊วนสุขเพิ่ม */
 const grp=k=>PP[k]?PP[k].gr:OG[k],GB=[0,3,6];
 const gcnt=(s,g)=>s.rooms.reduce((n,r)=>n+(r.t&&grp(r.t.k)===g?1:0),0),glv=(s,g)=>{const n=gcnt(s,g);return n>6?2:n>3?1:0};

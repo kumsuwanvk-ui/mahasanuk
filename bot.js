@@ -1,4 +1,4 @@
-/* บอทวัดสมดุล: วาง story.js, shops.js, staff.js, cities.js, people.js, engine.js ก่อน แล้วเรียก dormBot(จำนวนวันในเกม, 'good' | 'lazy' | 'random') */
+/* บอทวัดสมดุล: วาง story.js, shops.js, staff.js, cities.js, people.js, war.js, year.js, home.js, engine.js ก่อน แล้วเรียก dormBot(จำนวนสัปดาห์ในเกม, 'good' | 'lazy' | 'random') */
 (typeof window==='undefined'?globalThis:window).dormBot=(days,style='good')=>{const s=D.fresh(),h={},log=[],g=style==='good',lz=style==='lazy',gap=lz?6:1;let low=1e9,ev=0,neg=0,left=0,prev=0;
 for(let q=0;q<days*24/gap;q++){D.step(s,gap);low=Math.min(low,s.cash);if(!isFinite(s.cash)||s.cash<0)throw Error('cash '+s.cash);
  s.rooms.forEach((r,i)=>{if(r.late)D.chase(s,i,g&&D.R()<.3);if(!lz&&r.own&&!r.wait)D.collect(s,i);if(r.k&&!lz)D.repair(s,i);if(r.t&&g&&D.R()<.3)D.talk(s,i)});
@@ -6,6 +6,7 @@ for(let q=0;q<days*24/gap;q++){D.step(s,gap);low=Math.min(low,s.cash);if(!isFini
  if(s.ev){ev++;if(D.EV[s.ev.k].k==='b')neg++;const n=D.EV[s.ev.k].o.length;let j=g?0:D.rnd(0,n-1),z=0;while(!D.evDo(s,j)&&z++<9)j=(j+1)%n;if(s.ev)throw Error('stuck '+s.ev.k)}
  if(s.scn){D.scDo(s,D.rnd(0,1))||D.scDo(s,1)}
  {const X=D.X;if(s.ar&&!X.arcFin(s))X.arcDo(s,D.rnd(0,1))||X.arcDo(s,0)||X.arcDo(s,1);if(s.ch&&s.ch.r<0&&!lz)for(let j=D.rnd(0,2),z=0;z<3&&!X.chDo(s,(j+z)%3);z++);if(!lz)s.rooms.forEach((r,i)=>{if(r.t&&r.t.cl===3)X.secDo(s,i,D.rnd(0,2))||X.secDo(s,i,1)});for(const k in X.PJ)if(s.up.lift)X.pjBuy(s,k)}
+ {const X=D.X;if(s.rv.m&&!lz)X.rvDo(s,D.rnd(0,2))||X.rvDo(s,2);if(g){for(const k in X.AT)if(X.atOk(s,k))X.atDo(s,k);X.rvBuy(s)}if(s.fe&&s.fe.r<0)X.feDo(s,D.rnd(0,2))||X.feDo(s,2);if(s.fm)X.fmDo(s,D.rnd(0,2))}
  if(!lz)for(const k in D.X.JB){const X=D.X,j=D.rnd(0,2);if(!s.hr[k]&&s.lv>=X.JB[k].lv&&s.cash>X.hfee(s,k,X.cand(s,k)[j])*4)X.hire(s,k,j)}
  if(D.nextCt(s)&&D.openCt(s)){h['ct'+s.ct]=D.day(s)}
  for(const a of[...s.app])D.accept(s,a.id);
