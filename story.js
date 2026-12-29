@@ -159,7 +159,7 @@ const vibe=s=>{const k=Object.keys(VB).sort((a,b)=>s.vb[b]-s.vb[a]);return s.vb[
 /* ---------- ต่อเข้ากับ engine ---------- */
 const st=(s,k)=>s.rl.reduce((n,q)=>n+(RU[q.k].st[k]||0),0)+(k==='F'?Object.keys(PJ).reduce((n,j)=>n+PJ[j].F*s.pj[j],0):0)+((k==='C'||k==='S')&&vibe(s)==='o'?5:0);
 const gl=(s,t)=>s.rl.reduce((n,q)=>{const r=RU[q.k];return n+(r.b||0)+(r.pro.includes(t.k)?3:r.con.includes(t.k)?-5:0)},0)+Object.keys(PJ).reduce((n,j)=>n+PJ[j].h*s.pj[j],0)+(vibe(s)==='w'?4:0)-(s.lv-1)*3;
-const ut=s=>s.rl.reduce((n,q)=>n*(RU[q.k].ut||1),1),ren=s=>s.rl.reduce((n,q)=>n*(RU[q.k].ren||1),1),bo=s=>Object.keys(s.en).length*.003+(vibe(s)==='w'?.08:0),sp=s=>vibe(s)==='o'?.7:1;
+const ut=s=>s.rl.reduce((n,q)=>n*(RU[q.k].ut||1),1),ren=s=>s.rl.reduce((n,q)=>n*(RU[q.k].ren||1),1),bo=s=>Math.min(.15,Object.keys(s.en).length*.003)+(vibe(s)==='w'?.08:0),sp=s=>vibe(s)==='o'?.7:1;
 const born=t=>{if(t.ap==null){t.ap=0;t.aa=0}if(t.sec==null){t.sec=D.R()<.5?pick(Object.keys(SEC)):'';t.cl=0;t.sr=0}return t};
 const mid=t=>t.ap>0&&t.ap<4;
 const log=(s,k,x)=>{s.dl.push({k,x});if(s.dl.length>8)s.dl.shift()};
@@ -188,14 +188,13 @@ const chDo=(s,j)=>{const c=s.ch;if(!c||!c.q||c.r>=0||!chOpt(s)[j])return null;le
 else if(c.q==='undo'){me=j?'ขอใช้กฎเดิมต่อนะครับ':'ยกเลิกกฎ "'+RU[c.rk].n+'" แล้วครับ';if(!j)s.rl=s.rl.filter(q=>q.k!==c.rk);apply(s,j?'h-5 vo1':'h6 l1 vw1',by.id);x=j?'เจ้าของคำถามส่งสติกเกอร์ถอนหายใจ':'มีคนส่งสติกเกอร์จุดพลุเจ็ดอัน'}
 else{const o=TO[c.q].o[j];if(!apply(s,o[2],by.id))return null;me=o[1];x=effTx(s,o[2]);if(o[3])s.fw={q:c.q,j,by}}c.r=j;c.me=me;c.x=x;D.doing(s,'chat');return{me,x}};
 const who=t=>({k:t.k,n:t.n,id:t.id});
-/* ผู้พูดหญิงใช้คำลงท้ายหญิง */
-const FEM=['ann','fah','ploy','dao','kham','lam'],tone=(k,x)=>(FEM.includes(k)?x.replace(/(นะ|ไหม|บ้าง|ยัง|ใคร)ครับ/g,'$1คะ').replace(/ครับ/g,'ค่ะ').replace(/ผม/g,'เรา'):x).replace(/ {2,}/g,' ').trim();
+const X=()=>root.MORE;/* tone อยู่ใน people.js */
 const night=(s,d0)=>{/* ทุกเที่ยงคืน: ผลความลับ โครงการ กฎที่หมดอายุ แล้วสร้างแชทของวัน */
  for(const r of D.T(s))if(r.t.sec&&!r.t.sr&&SEC[r.t.sec].p)apply(s,SEC[r.t.sec].p,r.t.id);
  for(const k in s.vb)s.vb[k]*=.94;
  const old=s.ch,un=old&&old.q&&old.r<0;if(un){D.all(s,-5);D.rep(s,-repN(s,5));for(const k in s.vb)s.vb[k]*=.6}
  const l=D.T(s).map(r=>r.t);if(l.length<3){s.ch=null;s.dl=[];s.fw=null;return}
- const m=[],used=[],one=f=>{const a=l.filter(t=>!used.includes(t.id)&&(!f||f(t))),t=a.length?pick(a):pick(l);used.push(t.id);return t},put=(t,x)=>m.push({k:t.k,n:t.n,r:t.id&&D.at(s,t.id)>=0?D.num(D.at(s,t.id)):0,x:tone(t.k,x)});
+ const m=[],used=[],one=f=>{const a=l.filter(t=>!used.includes(t.id)&&(!f||f(t))),t=a.length?pick(a):pick(l);used.push(t.id);return t},put=(t,x)=>m.push({k:t.k,n:t.n,r:t.id&&D.at(s,t.id)>=0?D.num(D.at(s,t.id)):0,x:X().tone(t,x)});
  if(un)put(one(),'เมื่อวานเจ้าของหออ่านแล้วไม่ตอบ พวกเรานั่งมองจุดสามจุดทั้งคืน สุขทั้งหอ −5 ชื่อเสียงลด และหอเริ่มไม่มีทิศทาง');
  if(s.fw){const f=s.fw,o=TO[f.q]&&TO[f.q].o[f.j][3];s.fw=null;if(o){const w=D.R()<o[0]||!o[3],x=w?o[1]:o[3],e=w?o[2]:o[4];apply(s,e,f.by.id);put(f.by,x+(effTx(s,e)?' ('+effTx(s,e)+')':''));used.push(f.by.id)}}
  const br=s.rooms.find(r=>r.t&&r.k);if(br){used.push(br.t.id);put(br.t,pick(LOGM.fix))}
@@ -217,10 +216,10 @@ const fresh=()=>({pj:{mkt:0,bbq:0,kara:0,pool:0},bl:null,ar:null,nar:15,rl:[],vb
 const BF=['pj','bl','ar','nar','rl','vb','ch','fw','tq','dl','sd'];
 const T=x=>String(x==null?'':x).slice(0,300).replace(/[<>&]/g,''),own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k),N=(x,a=0,b=1e12,f=0)=>typeof x==='number'&&isFinite(x)?Math.min(b,Math.max(a,x)):f,I=(...a)=>Math.floor(N(...a));
 const tl=(t,x)=>{if(x.ap!=null){t.ap=I(x.ap,0,4);t.aa=I(x.aa,0,3);if(x.fin&&t.ap===3)t.fin=1}if(x.sec===''||own(SEC,x.sec)){t.sec=x.sec;t.cl=I(x.cl,0,3);t.sr=x.sr?1:0}return t};
-const load=(s,d)=>{const P=q=>q&&own(D.CH,q.k)?{k:q.k,n:I(q.n,0,D.CH[q.k].n.length-1),id:I(q.id)}:null,L=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
+const load=(s,d)=>{const P=q=>q&&own(D.CH,q.k)?{k:q.k,n:X().okN(q.k,q.n),id:I(q.id)}:null,L=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
  for(const k in PJ)s.pj[k]=I(d.pj&&d.pj[k],0,3);s.bl=d.bl&&own(PJ,d.bl.k)&&s.pj[d.bl.k]<3?{k:d.bl.k,u:N(d.bl.u)}:null;s.ar=d.ar?{id:I(d.ar.id),u:N(d.ar.u)}:null;s.nar=N(d.nar,0,1e12,s.t+2);s.rl=L(d.rl,3).filter(q=>q&&own(RU,q.k)).map(q=>({k:q.k,u:N(q.u)}));for(const k in s.vb)s.vb[k]=N(d.vb&&d.vb[k],0,12);
  s.fw=d.fw&&own(TO,d.fw.q)&&P(d.fw.by)?{q:d.fw.q,j:I(d.fw.j,0,2),by:P(d.fw.by)}:null;s.tq=L(d.tq,13).filter(k=>own(TO,k)||own(RU,k));s.dl=L(d.dl,8).filter(q=>q&&own(LOGM,q.k)).map(q=>({k:q.k,x:T(q.x)}));s.sd=I(d.sd);
  s.en={};for(const k in ARC)for(const i of[0,1,2])if(d.en&&d.en[k+i])s.en[k+i]=1;s.sf={};for(const k in SEC)if(d.sf&&d.sf[k])s.sf[k]=1;s.al=L(d.al,20).filter(P).map(q=>({k:q.k,n:P(q).n,z:I(q.z,0,2)}));s.ca=d.ca===0?0:1;
  const c=d.ch;s.ch=c&&P(c.by)&&(own(TO,c.q)||(c.q==='rule'||c.q==='undo')&&own(RU,c.rk))?{d:I(c.d),m:L(c.m,8).filter(q=>q&&own(D.CH,q.k)).map(q=>({k:q.k,n:P(q).n,r:I(q.r,0,999),x:T(q.x)})),q:c.q,rk:T(c.rk),by:P(c.by),v:Array.isArray(c.v)?[I(c.v[0]),I(c.v[1])]:c.q==='rule'?[0,0]:null,r:I(c.r,-1,2,-1),me:T(c.me),x:T(c.x),sn:c.sn?1:0}:null};
-root.MORE={sp,ARC,SEC,RU,TO,PJ,VB,EV,ruTx,effTx,costR,apply,vibe,pjCost,pjLv,pjInc,pjBuy,inc,st,gl,ut,ren,bo,born,mid,log,arcT,arcView,arcDo,arcFin,clueOf,clue,spy,secDo,likes,chOpt,chDo,night,tick,shift,fresh,BF,tl,load};
+root.MORE={sp,SAY,ARC,SEC,RU,TO,PJ,VB,EV,ruTx,effTx,costR,apply,vibe,pjCost,pjLv,pjInc,pjBuy,inc,st,gl,ut,ren,bo,born,mid,log,arcT,arcView,arcDo,arcFin,clueOf,clue,spy,secDo,likes,chOpt,chDo,night,tick,shift,fresh,BF,tl,load};
 })(typeof window==='undefined'?globalThis:window);

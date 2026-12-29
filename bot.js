@@ -1,4 +1,4 @@
-/* บอทวัดสมดุล: วาง story.js, shops.js, staff.js, engine.js ก่อน แล้วเรียก dormBot(จำนวนวันในเกม, 'good' | 'lazy' | 'random') */
+/* บอทวัดสมดุล: วาง story.js, shops.js, staff.js, people.js, engine.js ก่อน แล้วเรียก dormBot(จำนวนวันในเกม, 'good' | 'lazy' | 'random') */
 (typeof window==='undefined'?globalThis:window).dormBot=(days,style='good')=>{const s=D.fresh(),h={},log=[],g=style==='good',lz=style==='lazy',gap=lz?6:1;let low=1e9,ev=0,neg=0,left=0,prev=0;
 for(let q=0;q<days*24/gap;q++){D.step(s,gap);low=Math.min(low,s.cash);if(!isFinite(s.cash)||s.cash<0)throw Error('cash '+s.cash);
  s.rooms.forEach((r,i)=>{if(r.late)D.chase(s,i,g&&D.R()<.3);if(!lz&&r.own&&!r.wait)D.collect(s,i);if(r.k&&!lz)D.repair(s,i);if(r.t&&g&&D.R()<.3)D.talk(s,i)});
