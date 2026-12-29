@@ -19,7 +19,7 @@ const lg=l=>l*(1+.08*(l-1));
 const list=s=>s.rooms.map((r,i)=>r.sh?i:-1).filter(i=>i>=0),find=(s,k)=>s.rooms.findIndex(r=>r.sh&&r.sh.k===k),fsN=s=>list(s).length;
 const open=(s,k)=>FS[k]?find(s,k)>=0:s.sh[k]?s.sh[k].l>0:s.pj[k]>0;
 const fans=(s,k)=>D.T(s).filter(r=>FAN[k].includes(r.t.k)).length;
-const fsG=(s,k,l)=>Math.round(FS[k].g*D.mul(s)*lg(l)*(.5+D.occ(s)/28)*(1+Math.min(.5,fans(s,k)*.06))*(s.ct===3?1.3:1)*(M.vibe(s)==='f'?1.15:1));
+const fsG=(s,k,l)=>Math.round(FS[k].g*D.mul(s)*lg(l)*(.5+D.occ(s)/28)*(1+Math.min(.5,fans(s,k)*.06))*(s.ct===3?1.3:1)*(M.vibe(s)==='f'?1.15:1)*M.shm(s));
 const fsInc=s=>s.rooms.reduce((n,r)=>n+(r.sh?fsG(s,r.sh.k,r.sh.l):0),0);
 const fsCost=(s,k,l=0)=>D.price(FS[k].c*D.mul(s),l),fsMax=s=>s.lv<2?2:5;
 /* ค่าใช้จ่ายเพิ่มของแต่ละห้อง: ห้องว่าง 0, ห้องยังไม่สร้าง = ค่าสร้าง, มีคนอยู่ = ชดเชยค่าเช่า 2 วัน, -1 = ใช้ไม่ได้ */
