@@ -33,7 +33,7 @@ const fsG=(s,k,l)=>Math.round(FS[k].g*D.mul(s)*lg(l)*(.5+D.occ(s)/28)*(1+Math.mi
 const fsInc=s=>s.rooms.reduce((n,r)=>n+(r.sh?fsG(s,r.sh.k,r.sh.l):0),0);
 const fsCost=(s,k,l=0)=>D.price(FS[k].c*D.mul(s),l),fsMax=shMax;
 /* ค่าใช้จ่ายเพิ่มของแต่ละห้อง: ห้องว่าง 0, ห้องยังไม่สร้าง = ค่าสร้าง, มีคนอยู่ = ชดเชยค่าเช่า 2 วัน, -1 = ใช้ไม่ได้ */
-const extra=(s,i)=>{const r=s.rooms[i];if(!r||r.sh)return-1;if(!r.b)return Math.floor(i/10)<D.floors(s)?D.roomCost(s,i):-1;if(!r.t)return 0;return D.isWed(s,r.t.id)||M.mid(r.t)?-1:D.rent(s,i)*2};
+const extra=(s,i)=>{const r=s.rooms[i];if(!r||r.sh)return-1;if(!r.b)return Math.floor(i/5)<D.floors(s)?D.roomCost(s,i):-1;if(!r.t)return 0;return D.isWed(s,r.t.id)||M.mid(r.t)?-1:D.rent(s,i)*2};
 const got=(s,k)=>{const l=D.T(s).filter(r=>FAN[k].includes(r.t.k));l.forEach(r=>{r.t.h=D.cl(r.t.h+10);r.t.rel=Math.min(10,r.t.rel+1)});if(l.length)D.note(s,l.length+' คนที่อยากได้'+nameOf(k)+'ดีใจมาก สุข +10 สนิท +1')};
 const fsOpen=(s,k,i)=>{if(!FS[k]||s.lv<FS[k].lv||find(s,k)>=0)return 0;const e=extra(s,i);if(e<0||!D.pay(s,fsCost(s,k)+e))return 0;const r=s.rooms[i];if(r.t){D.leave(s,i,'รับเงินชดเชยแล้วย้ายออก ให้ร้านใหม่มาแทน');D.all(s,-3)}r.b=1;r.own=0;r.late=0;r.wait=0;r.k=0;r.sh={k,l:1};D.doing(s,'up');D.say(s,FS[k].n+' เปิดที่ห้อง '+D.num(i)+' แล้ว');got(s,k);return 1};
 const fsUp=(s,i)=>{const h=s.rooms[i]&&s.rooms[i].sh;if(!h||h.l>=fsMax(s)||!D.pay(s,fsCost(s,h.k,h.l)))return 0;h.l++;D.doing(s,'up');return 1};
@@ -54,7 +54,7 @@ const inc0=M.inc,st0=M.st,gl0=M.gl;
 M.inc=s=>inc0(s)+fsInc(s);
 M.st=(s,j)=>st0(s,j)+s.rooms.reduce((n,r)=>n+(r.sh&&FS[r.sh.k].st[j]||0),0);
 M.gl=(s,t)=>gl0(s,t)+Math.min(6,Object.keys(FAN).reduce((n,k)=>n+(FAN[k].includes(t.k)&&open(s,k)?1.5:0),0))-(M.ex(s)-1)*1.5;
-const nb=(s,i)=>[i-1,i+1].reduce((n,j)=>n+(j>=0&&j<50&&(j/5|0)===(i/5|0)&&s.rooms[j].sh?FS[s.rooms[j].sh.k].nb:0),0);
+const nb=(s,i)=>[i-1,i+1].reduce((n,j)=>n+(j>=0&&j<s.rooms.length&&(j/5|0)===(i/5|0)&&s.rooms[j].sh?FS[s.rooms[j].sh.k].nb:0),0);
 const rsh=x=>x&&typeof x.k==='string'&&Object.prototype.hasOwnProperty.call(FS,x.k)?{k:x.k,l:Math.min(MX,Math.max(1,Math.floor(+x.l)||1))}:null;
 Object.assign(M,{MX,shMax,FS,FAN,lg,fsN,find,fsG,fsInc,fsCost,fsMax,extra,fsOpen,fsUp,fsClose,back,got,needs,upFor,nameOf,wantK,lvOf,nb,rsh});
 })(typeof window==='undefined'?globalThis:window);
