@@ -1,5 +1,5 @@
 {
-const $=id=>document.getElementById(id),{fmt,CH,UP,SH,Q,STY,EV,X}=D,KEY='mahasanuk-v1';
+const $=id=>document.getElementById(id),{fmt,CH,UP,SH,Q,STY,EV,X}=D,RK='mahasanuk-v1',BK='mahasanuk-bot';let KEY=RK,REAL=null,mute0=false;
 let S=null,V={tab:'dorm',room:null},SP=1,Z=1,MOD=null,mute=false,lastT=Date.now(),kSc='',kBu='',kPa='',kTop='',tick0=0;
 const ok=()=>{try{const x=localStorage.getItem(KEY);return x?D.load(JSON.parse(x)):null}catch(e){return null}};
 const save=()=>{S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -138,16 +138,20 @@ pet(k){S.petd=S.petd||{};const m=k==='dog'?['ถุงทองกลิ้ง�
 mis(i){i=+i;const m=D.MIS[i];if(!S.dg[i]&&(S.dq[m[1]]||0)>=m[2]){S.dg[i]=1;m[4](S);toast('ได้ '+m[3]);beep(700,.2)}},wmis(i){i=+i;const m=D.WMIS[i];if(!S.wg[i]&&(S.wq[m[1]]||0)>=m[2]){S.wg[i]=1;m[4](S);toast('ได้ '+m[3]);beep(700,.2)}},
 login(){if(!S.lg){S.lg=1;const l=D.LOGIN[(Math.max(1,S.ln)-1)%7];l[1](S);toast('ได้ '+l[0]);beep(700,.3)}close()},
 sp(n){SP=+n},zoom(d){Z=D.cl(Z*(d==='1'?1.25:.8),.3,2.5);size()},close(){close()},
-menu(){modal('ตั้งค่า',`<p>เกมบันทึกในเบราว์เซอร์นี้อัตโนมัติ 1 วันในเกมใช้เวลา 12 นาทีที่ ×1, 4 นาทีที่ ×3 และนาทีครึ่งที่ ×8 ถ้ามีเรื่องด่วน เวลาจะเดินช้าลงรอคุณ ทุกเที่ยงคืนในเกม หอจะเก็บค่าเช่าและเงินร้านค้าให้เอง แล้วหักค่าใช้จ่ายของวัน ปิดเกมไปก็ยังได้เงินสูงสุด 8 ชั่วโมง</p>`,btn('code','','รหัสเซฟ ย้ายเครื่อง',null,'g')+btn('auto','',S.ca?'แชทหอเด้งเองตอนจบวัน: เปิด':'แชทหอเด้งเองตอนจบวัน: ปิด',null,'w')+btn('mute','',mute?'เปิดเสียง':'ปิดเสียง',null,'b')+btn('reset','','เริ่มเกมใหม่',null,'w')+btn('close','','กลับ',null,'w'))},
+menu(){modal('ตั้งค่า',`<p>เกมบันทึกในเบราว์เซอร์นี้อัตโนมัติ 1 วันในเกมใช้เวลา 12 นาทีที่ ×1, 4 นาทีที่ ×3 และนาทีครึ่งที่ ×8 ถ้ามีเรื่องด่วน เวลาจะเดินช้าลงรอคุณ ทุกเที่ยงคืนในเกม หอจะเก็บค่าเช่าและเงินร้านค้าให้เอง แล้วหักค่าใช้จ่ายของวัน ปิดเกมไปก็ยังได้เงินสูงสุด 8 ชั่วโมง</p>`,btn('code','','รหัสเซฟ ย้ายเครื่อง',null,'g')+btn('auto','',S.ca?'แชทหอเด้งเองตอนจบวัน: เปิด':'แชทหอเด้งเองตอนจบวัน: ปิด',null,'w')+btn('mute','',mute?'เปิดเสียง':'ปิดเสียง',null,'b')+btn('botm','',KEY===BK?'ออกจากบอททดสอบ':'บอททดสอบ',null,'w')+btn('reset','','เริ่มเกมใหม่',null,'w')+btn('close','','กลับ',null,'w'))},
 mute(){mute=!mute;act.menu()},reset(){modal('เริ่มเกมใหม่จริงไหม','<p>หอพัก เงิน และสมุดสะสมทั้งหมดจะหายไป เอากลับมาไม่ได้</p>',btn('reset1','','ลบและเริ่มใหม่')+btn('close','','เก็บไว้',null,'w'))},
 reset1(){S=D.fresh();V={tab:'dorm',room:null};close();save()}};
+/* โหมดบอท: สลับไปใช้เซฟแยก ออกแล้วกลับมาเซฟจริง */
+const mode=(on,how)=>{save();if(on){if(KEY===RK){REAL=JSON.stringify(S);mute0=mute}mute=true;const o=how==='copy'?REAL:null;KEY=BK;S=(how==='old'?ok():o&&D.load(JSON.parse(o)))||D.fresh();SP=0}else{if(KEY===RK)return;KEY=RK;mute=mute0;S=ok()||D.load(JSON.parse(REAL));REAL=null;OFF=D.offline(S);SP=1}V={tab:'dorm',room:null};kSc='';IMP=null;size.o=0;lastT=Date.now();close();draw(1);size();save()};
+Object.assign(act,{botm(){if(KEY===BK){window.AutoBot.exit();return}let b=0;try{b=!!localStorage.getItem(BK)}catch(e){}modal('บอททดสอบ','<p>บอทจะกดปุ่มจริงบนหน้าจอแทนคุณ แล้วจดปัญหาที่เจอเป็นรายงาน เกมจริงหยุดเวลาไว้ เซฟไม่ถูกแตะ</p>',btn('botgo','new','เริ่มหอใหม่')+btn('botgo','copy','คัดลอกหอของฉันไปทดสอบ',null,'b')+(b?btn('botgo','old','ต่อจากหอบอทครั้งก่อน',null,'g'):'')+btn('close','','กลับ',null,'w'))},botgo(h){mode(1,h);window.AutoBot.open()}});
 const run=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!act[b.dataset.act])return;act[b.dataset.act](b.dataset.arg);after()};
 const after=()=>{while(S.tut<TUT.length&&TUT[S.tut][1](S)){S.tut++;D.earn(S,500);toast('ทำสำเร็จ รับ 500 บาท')}const a=D.checkAch(S);if(a.length){toast('ความสำเร็จ: '+a.join(', ')+' +'+a.length*2+' เพชร');beep(600,.3)}draw();save();queue()};
 document.addEventListener('click',run);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MOD&&S.lg)close();else if((e.key==='Enter'||e.key===' ')&&e.target.closest('#bub [data-act]')){e.preventDefault();run(e)}});
 /* ---------- นาฬิกา ---------- */
-const beat=()=>{const n=Date.now(),g=n-lastT;lastT=n;if(g>9e4){S.last=n-g;const o=D.offline(S,n);if(o)OFF=o;D.newDay(S);queue()}else if(!MOD&&SP&&g>0){const d0=S.sum&&S.sum.d;for(let r=g;r>0;r-=1e3)D.step(S,Math.min(r,1e3)/6e4*rate());if(S.sum&&S.sum.d!==d0&&!(S.ca&&chNew())){toast(D.sumTx(S));beep(700,.25,1000)}}if(S.pop.length||S.ca&&chNew()&&!S.ch.sn)queue();if(S.msg.length&&!MOD){toast(S.msg.shift());beep(640,.2)}draw();if(++tick0%12===0){D.newDay(S);const a=MOD?[]:D.checkAch(S);if(a.length)toast('ความสำเร็จ: '+a.join(', ')+' +'+a.length*2+' เพชร');save()}};
+const adv=(h,c=.5)=>{const d0=S.sum&&S.sum.d;for(let r=h;r>0;r-=c)D.step(S,Math.min(r,c));if(S.sum&&S.sum.d!==d0&&!(S.ca&&chNew())){toast(D.sumTx(S));beep(700,.25,1000)}};
+const beat=()=>{const n=Date.now(),g=n-lastT;lastT=n;if(g>9e4){S.last=n-g;const o=D.offline(S,n);if(o)OFF=o;D.newDay(S);queue()}else if(!MOD&&SP&&g>0)adv(g/6e4*rate(),rate()/60);if(S.pop.length||S.ca&&chNew()&&!S.ch.sn)queue();if(S.msg.length&&!MOD){toast(S.msg.shift());beep(640,.2)}draw();if(++tick0%12===0){D.newDay(S);const a=MOD?[]:D.checkAch(S);if(a.length)toast('ความสำเร็จ: '+a.join(', ')+' +'+a.length*2+' เพชร');save()}};
 S=ok()||D.fresh();OFF=D.offline(S);draw(1);size();save();queue();setInterval(beat,400);addEventListener('resize',()=>size());addEventListener('pagehide',save);
 if(document.fonts)document.fonts.ready.then(()=>{kSc='';draw()});
-window.G={get S(){return S},set S(x){S=x;kSc='';draw(1);size()},act,after,draw,close,set SP(x){SP=x},get MOD(){return MOD}};
+window.G={mode,adv(h){adv(h);after()},get S(){return S},set S(x){S=x;kSc='';draw(1);size()},act,after,draw,close,set SP(x){SP=x},get MOD(){return MOD}};
 }
