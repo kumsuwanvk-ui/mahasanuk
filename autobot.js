@@ -5,7 +5,7 @@ const STY=[['good','เล่นเก่ง'],['easy','เล่นสบาย
 /* ปุ่มที่บอทห้ามกด: ล้างเซฟ รหัสเซฟ และการตั้งค่า */
 const NO=new Set('reset reset1 code copy imp imp1 menu mute auto sp botm botgo'.split(' '));
 /* ปุ่มที่กดแล้วหน้าจออาจเหมือนเดิมได้ตามปกติ */
-const QUIET=new Set('tab room back close zoom pet rent stall talk prj web'.split(' '));
+const QUIET=new Set('tab room back close zoom pet rent stall talk prj'.split(' '));
 let B=null,box=null,timer=0;
 const S=()=>G.S,day=()=>D.day(S()),clock=()=>`วันที่ ${day()} เวลา ${String(Math.floor(S().t%24)).padStart(2,'0')}:00`;
 const issue=(k,x)=>{const o=B.bad[k];if(o){o.n++;return}B.bad[k]={x,n:1,at:clock(),lv:S().lv,ct:S().ct,by:B.last};if(B.halt)stop('หยุดเพราะเจอปัญหา')};
@@ -55,7 +55,7 @@ const round=function*(){const s=S,ez=B.sty==='easy';
  const c=s().cash;yield*scan('hr',['hr',...(s().lv>2&&c>2e5&&!s().mgr?['mgr']:[]),...(D.R()<.3?['train']:[])],.6);
  yield*scan('shop',['pj','fur'],.35);yield*scan('mis',['mis','wmis',...(s().big?[]:['big'])],.5);
  if(D.R()<.12){tab('dorm');yield;hit(D.pick(['shrine','lot']),null,$('#panel'));yield}
- if(D.R()<.04)hit('web',null,$('#zoom'));yield;
+ yield;
  if(D.nextCt(s())&&s().lv>3&&s().cash>=D.CT[D.nextCt(s())].c){tab('dorm');yield;hit('city',null,$('#panel'));yield}
  if(D.R()<.1){tab(D.pick(['col','rank']));yield}};
 const wild=function*(){for(let z=0;z<14;z++){const l=all('[data-act]').filter(e=>!e.disabled&&!NO.has(e.dataset.act)&&!e.closest('#ov'));const a=D.pick([...new Set(l.map(e=>e.dataset.act))]);press(D.pick(l.filter(e=>e.dataset.act===a)));yield}};
